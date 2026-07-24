@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2451B5" />
+  <title>GoAnywhere — Wayfinding for unfamiliar cities</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">⌁</div>
+      <div>
+        <h1>GoAnywhere</h1>
+        <p>Public transport routes across Kolkata</p>
+      </div>
+      <button id="themeBtn" class="icon-btn" aria-label="Toggle theme">◐</button>
+    </header>
+
+    <section id="searchView" class="view active">
+      <div class="search-card">
+        <label class="field">
+          <span class="field-icon origin-dot"></span>
+          <span class="field-copy"><small>FROM</small><input id="fromInput" autocomplete="off" value="Sodepur Traffic More, Sodepur" /></span>
+          <button class="clear-input" data-target="fromInput" aria-label="Clear origin">×</button>
+        </label>
+        <button id="swapBtn" class="swap-btn" aria-label="Swap locations">⇅</button>
+        <label class="field">
+          <span class="field-icon pin">●</span>
+          <span class="field-copy"><small>TO</small><input id="toInput" autocomplete="off" value="Mani Square Mall, Kankurgachi" /></span>
+          <button class="clear-input" data-target="toInput" aria-label="Clear destination">×</button>
+        </label>
+        <div id="suggestions" class="suggestions hidden"></div>
+        <button id="findRouteBtn" class="primary-btn">Find route</button>
+      </div>
+
+      <section>
+        <h2>Popular routes</h2>
+        <div class="chips" id="popularRoutes"></div>
+      </section>
+
+      <section>
+        <div class="section-title-row"><h2>Recent searches</h2><button id="clearRecent" class="link-btn">Clear</button></div>
+        <div id="recentRoutes" class="recent-list"></div>
+      </section>
+
+      <section class="data-note">
+        <strong>Prototype mode</strong>
+        <p>This build works immediately with a Kolkata demo network. Connect the included backend to OpenTripPlanner + GTFS/OSM to calculate routes between every supported point.</p>
+      </section>
+    </section>
+
+    <section id="routesView" class="view">
+      <div class="page-heading">
+        <button class="back-btn" data-back="searchView">←</button>
+        <div><h2>Routes</h2><p id="routeSummary"></p></div>
+      </div>
+      <div id="routeCards" class="route-cards"></div>
+    </section>
+
+    <section id="detailsView" class="view">
+      <div class="page-heading">
+        <button class="back-btn" data-back="routesView">←</button>
+        <div><h2>Trip details</h2><p id="detailsSummary"></p></div>
+      </div>
+      <article id="tripHero" class="trip-hero"></article>
+      <h2 class="steps-heading">Step by step</h2>
+      <div id="stepsTimeline" class="timeline"></div>
+    </section>
+  </main>
+
+  <template id="routeCardTemplate">
+    <article class="route-card">
+      <div class="route-top"><span class="badge"></span><div class="route-metrics"></div></div>
+      <div class="legs"></div>
+      <div class="route-bottom"><span class="transfers"></span><button class="link-btn view-route">View steps →</button></div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
